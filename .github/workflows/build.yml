@@ -28,7 +28,7 @@ jobs:
           command: check licenses
 
   macos:
-    runs-on: macos-14
+    runs-on: macos-15
     outputs:
       signed: ${{ steps.notarize.outputs.signed }}
     env:
