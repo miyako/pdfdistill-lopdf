@@ -27,6 +27,7 @@ jobs:
           set -euo pipefail
           mkdir -p unsigned
           cp -- "pdfdistill-lopdf/Resources/bin/Windows/pdfdistill-lopdf.exe" "unsigned/pdfdistill-lopdf.exe"
+          cp -- "pdfdistill-lopdf/Resources/bin/WindowsARM/pdfdistill-lopdf.exe" "unsigned/pdfdistill-lopdf-arm64.exe"
       - name: Upload unsigned PE files
         id: unsigned
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
@@ -58,7 +59,7 @@ jobs:
       actions: read
     env:
       GH_TOKEN: ${{ github.token }}
-      SIGN_MAP: '[{"member": "pdfdistill-lopdf.4dbase/Resources/bin/Windows/pdfdistill-lopdf.exe", "rel": "pdfdistill-lopdf.exe", "basename": "pdfdistill-lopdf.exe", "source": "pdfdistill-lopdf/Resources/bin/Windows/pdfdistill-lopdf.exe"}]'
+      SIGN_MAP: '[{"member": "pdfdistill-lopdf.4dbase/Resources/bin/Windows/pdfdistill-lopdf.exe", "rel": "pdfdistill-lopdf.exe", "basename": "pdfdistill-lopdf.exe", "source": "pdfdistill-lopdf/Resources/bin/Windows/pdfdistill-lopdf.exe"}, {"member": "pdfdistill-lopdf.4dbase/Resources/bin/WindowsARM/pdfdistill-lopdf.exe", "rel": "pdfdistill-lopdf-arm64.exe", "basename": "pdfdistill-lopdf-arm64.exe", "source": "pdfdistill-lopdf/Resources/bin/WindowsARM/pdfdistill-lopdf.exe"}]'
       UNSIGNED_ARTIFACT_ID: ${{ needs.stage.outputs.artifact-id }}
       UNSIGNED_ARTIFACT_DIGEST: ${{ needs.stage.outputs.artifact-digest }}
     steps:
@@ -129,6 +130,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -b "${{ env.BRANCH }}"
           git add -- "pdfdistill-lopdf/Resources/bin/Windows/pdfdistill-lopdf.exe" "pdfdistill-lopdf/Resources/bin/Windows/pdfdistill-lopdf.exe.signing-evidence.json"
+          git add -- "pdfdistill-lopdf/Resources/bin/WindowsARM/pdfdistill-lopdf.exe" "pdfdistill-lopdf/Resources/bin/WindowsARM/pdfdistill-lopdf.exe.signing-evidence.json"
           git diff --cached --quiet && { echo "No signed binary changes."; exit 0; }
           git commit -m "Sign committed Windows binaries"
           git push origin "HEAD:${{ env.BRANCH }}"
