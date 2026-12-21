@@ -224,13 +224,14 @@ jobs:
           done
           mkdir -p "$COMPONENT_BIN/macOS" "$COMPONENT_BIN/Windows" "$COMPONENT_BIN/WindowsARM"
           install -m 755 "$RUNNER_TEMP/macos-universal/$BIN"     "$COMPONENT_BIN/macOS/$BIN"
-          # Authenticode signing rewrites the committed bytes, so an automatic
-          # rebuild would silently replace a signed executable with an unsigned
-          # one. Never overwrite signed Windows bytes from a rebuild; a genuine
-          # CLI update is an explicit dispatch with reship=true.
+          # A rebuild must not touch the committed Windows executables: they
+          # carry the Authenticode signature, and a rebuild produces unsigned
+          # bytes (these builds are not reproducible, so the signed file can
+          # never be recognised as current). Ship them only on an explicit
+          # dispatch with reship=true, and re-run windows-signing.yml afterwards.
           ship_windows() {
-            if [ -f "$2.signing-evidence.json" ] && [ "${RESHIP:-false}" != "true" ]; then
-              echo "$2 is Authenticode-signed; keeping it (dispatch with reship=true to replace)."
+            if [ "${RESHIP:-false}" != "true" ]; then
+              echo "Keeping the committed $2 (unsigned rebuild; dispatch with reship=true to replace)."
               return 0
             fi
             install -m 644 "$1" "$2"
