@@ -218,9 +218,26 @@ jobs:
           done
           mkdir -p "$COMPONENT_BIN/macOS" "$COMPONENT_BIN/Windows" "$COMPONENT_BIN/WindowsARM"
           install -m 755 "$RUNNER_TEMP/macos-universal/$BIN"     "$COMPONENT_BIN/macOS/$BIN"
-          install -m 644 "$RUNNER_TEMP/windows-x64/$BIN.exe"     "$COMPONENT_BIN/Windows/$BIN.exe"
-          install -m 644 "$RUNNER_TEMP/windows-arm64/$BIN.exe"   "$COMPONENT_BIN/WindowsARM/$BIN.exe"
-          git add "$COMPONENT_BIN"
+          # Authenticode signing rewrites the committed bytes, so a plain rebuild
+          # would replace a signed executable with an unsigned one. Keep the
+          # signed file while it still covers exactly this build (the recorded
+          # original hash) and drop stale evidence when it does not.
+          keep_signed() {
+            test -f "$2" && test -f "$2.signing-evidence.json" || return 1
+            original=$(python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); print(next((r.get("original_sha256","") for r in d.get("files",[]) if r.get("path")==sys.argv[2]), ""))' "$2.signing-evidence.json" "$(basename "$2")")
+            test -n "$original" && test "$original" = "$(sha256sum "$1" | cut -d' ' -f1)"
+          }
+          ship_windows() {
+            if keep_signed "$1" "$2"; then
+              echo "$2 already carries the Authenticode signature for this build; keeping it."
+              return 0
+            fi
+            install -m 644 "$1" "$2"
+            rm -f "$2.signing-evidence.json"
+          }
+          ship_windows "$RUNNER_TEMP/windows-x64/$BIN.exe" "$COMPONENT_BIN/Windows/$BIN.exe"
+          ship_windows "$RUNNER_TEMP/windows-arm64/$BIN.exe" "$COMPONENT_BIN/WindowsARM/$BIN.exe"
+          git add -A "$COMPONENT_BIN"
           git update-index --chmod=+x "$COMPONENT_BIN/macOS/$BIN"
           git status --short
           git ls-files -s "$COMPONENT_BIN"
