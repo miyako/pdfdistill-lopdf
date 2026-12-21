@@ -8,19 +8,19 @@
     "service_workflow_ref": "miyako/4d-windows-signing/.github/workflows/sign-windows.yml@64b109de5473650452815bffe045dc2006abfaf4",
     "ref": "refs/heads/main",
     "event": "workflow_dispatch",
-    "commit": "ffd00511d86cf1800768c49bafa3c0b230bf3a71",
-    "run_id": "50782606806",
+    "commit": "f4829eb445741e8961a52a1f335fd92ff8509b47",
+    "run_id": "50789815106",
     "run_attempt": "1",
-    "artifact_id": "17429711660",
-    "artifact_sha256": "51ccc4c888da81f8bb24cf9c1e99400d0b6e251fea48575e58b8701f3a625120",
+    "artifact_id": "17432337985",
+    "artifact_sha256": "346ceca8813e92070b86d8e387733b29f53e207a03194edcbed8c1b6431c12e5",
     "policy_ref": "miyako/4d-windows-signing@refs/heads/main",
-    "policy_sha": "4abaf035cb176695cda5e8fb44e8f2fd268512f9"
+    "policy_sha": "41132f589e51616b4af1364d51e6e44654432d99"
   },
   "files": [
     {
       "path": "pdfdistill-lopdf.exe",
-      "original_sha256": "fb3bf20585ea6d18c83e1c92d9f830577677634e72a990b3d65c644dfcd1a6c6",
-      "signed_sha256": "3a231b64772ef8c90abaf6b6658117bcee16644b88bba81a15155ef4e44fd344",
+      "original_sha256": "e99f923366b0d1f1d340ca655ff0d08a58cb69df9da4a58fafcd83484c1c10b8",
+      "signed_sha256": "d067d32008ac0ada0811cf223ec35f47f2e20f444856ba6b708ec6a53b5024a5",
       "signature": {
         "path": "pdfdistill-lopdf.exe",
         "valid": true,
@@ -29,7 +29,7 @@
         "signer_thumbprint": "C87CB94F2547B2118B3CE034B23F8AB542A0E001",
         "signer_root_sha256": "5367f20c7ade0e2bca790915056d086b720c33c1fa2a2661acf787e3292e1270",
         "timestamped": true,
-        "timestamp_subject": "CN=Microsoft Public RSA Time Stamping Authority, OU=nShield TSS ESN:7800-05E0-D947, OU=Microsoft America Operations, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+        "timestamp_subject": "CN=Microsoft Public RSA Time Stamping Authority, OU=nShield TSS ESN:A500-05E0-D947, OU=Microsoft America Operations, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
         "timestamp_root_sha256": "5367f20c7ade0e2bca790915056d086b720c33c1fa2a2661acf787e3292e1270"
       }
     }
